@@ -13,8 +13,8 @@ async function compile(content, filename, generate) {
     filename,
     babelrc: false,
     configFile: false,
-    presets: [
-      ["babel-preset-solid", { generate, hydratable: true }],
+    plugins: [
+      ["@solidjs/babel-plugin", { generate, hydratable: true }],
     ],
   });
   return code;
@@ -32,7 +32,7 @@ module.exports = function(eleventyConfig) {
     fs.writeFileSync(serverFile, await compile(content, filename, "ssr"), "utf8");
 
     let { default: Component } = await import(pathToFileURL(serverFile));
-    let { renderToString, generateHydrationScript } = await import("solid-js/web");
+    let { renderToString, generateHydrationScript } = await import("@solidjs/web");
     fs.rmSync(serverFile);
 
     return {

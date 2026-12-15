@@ -30,8 +30,8 @@ showImportMaps: true
 	<template data-island>
 		<script type="module">
 		import { createSignal } from "solid-js";
-		import html from "solid-js/html";
-		import { customElement } from "solid-element";
+		import html from "@solidjs/html";
+		import { customElement } from "@solidjs/element";
 
 		customElement('solid-other-web-component', { name: undefined },
 
@@ -44,7 +44,7 @@ showImportMaps: true
 		</style>
 		<p>Hello, ${() => props.name || "Stranger"}!</p>
 		<div>
-		<button onclick=${() => setCount(count() + 1)} >Increment</button>
+		<button onClick=${() => setCount(count() + 1)} >Increment</button>
 		Counter: ${count}
 		</div>
 		`;
@@ -56,7 +56,7 @@ showImportMaps: true
 
 <h2>Server-rendered SolidJS (SSR)</h2>
 
-<p>SSR requires server-side integration, in this case provided by Eleventy compiling JSX with <code>babel-preset-solid</code>.</p>
+<p>SSR requires server-side integration, in this case provided by Eleventy compiling JSX with <code>@solidjs/babel-plugin</code>.</p>
 
 {% assign componentHtmlOnly = "./lib/solid/solid-component.jsx" | solid: "html-only" %}
 {% assign component = "./lib/solid/solid-component.jsx" | solid: "hydrated" %}
