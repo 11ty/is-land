@@ -48,7 +48,7 @@ class Island extends HTMLElement {
   static _initTypes = {
     default: async(target) => {
       let url = target.getAttribute(Island.attr.import);
-      let mod = await import(url);
+      let mod = await import(/* @vite-ignore */ url);
       if(target.hasAttribute(Island.attr.importMount)) {
         if(typeof mod.default !== "function") {
           throw new Error(`[${Island.attr.importMount}] expects a default export function: ${url}`);
